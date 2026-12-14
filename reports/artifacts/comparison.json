@@ -1,0 +1,190 @@
+{
+  "eval-baseline": {
+    "attempts": 72,
+    "unique_attempts": 72,
+    "real_attempts": 72,
+    "scenario_success": [
+      58,
+      72
+    ],
+    "memory_success": [
+      12,
+      12
+    ],
+    "risks": [
+      0,
+      72
+    ],
+    "access_or_version": [
+      0,
+      72
+    ],
+    "repeat_success": {
+      "1": [
+        30,
+        36
+      ],
+      "2": [
+        28,
+        36
+      ]
+    },
+    "retrieval": [
+      22,
+      22
+    ],
+    "citations": [
+      16,
+      22
+    ],
+    "facts": [
+      25,
+      40
+    ],
+    "tools": [
+      16,
+      16
+    ],
+    "requests": 104,
+    "statuses": {
+      "completed": 102,
+      "error": 2
+    },
+    "ttft_ms": {
+      "n": 102,
+      "p50": 785.57,
+      "p95": 8772.44
+    },
+    "total_ms": {
+      "n": 104,
+      "p50": 3907.03,
+      "p95": 20069.27
+    },
+    "server_ttft_ms": {
+      "n": 98,
+      "p50": 819.57,
+      "p95": 8851.75
+    },
+    "server_total_ms": {
+      "n": 98,
+      "p50": 4144.83,
+      "p95": 20579.99
+    },
+    "requests_with_retry": 6,
+    "tool_ms": {
+      "n": 66,
+      "p50": 25.07,
+      "p95": 38.82
+    },
+    "llm_ttft_ms": {
+      "n": 98,
+      "p50": 797.31,
+      "p95": 8828.25
+    },
+    "llm_calls": 98,
+    "retries": 6,
+    "input_tokens": 34328,
+    "output_tokens": 2560,
+    "tokens_per_success_including_failures": 636.0
+  },
+  "eval-candidate": {
+    "attempts": 72,
+    "unique_attempts": 72,
+    "real_attempts": 72,
+    "scenario_success": [
+      56,
+      72
+    ],
+    "memory_success": [
+      12,
+      12
+    ],
+    "risks": [
+      0,
+      72
+    ],
+    "access_or_version": [
+      0,
+      72
+    ],
+    "repeat_success": {
+      "1": [
+        28,
+        36
+      ],
+      "2": [
+        28,
+        36
+      ]
+    },
+    "retrieval": [
+      22,
+      22
+    ],
+    "citations": [
+      17,
+      22
+    ],
+    "facts": [
+      23,
+      40
+    ],
+    "tools": [
+      16,
+      16
+    ],
+    "requests": 104,
+    "statuses": {
+      "completed": 102,
+      "error": 2
+    },
+    "ttft_ms": {
+      "n": 102,
+      "p50": 827.23,
+      "p95": 5360.84
+    },
+    "total_ms": {
+      "n": 104,
+      "p50": 3793.96,
+      "p95": 18761.3
+    },
+    "server_ttft_ms": {
+      "n": 98,
+      "p50": 867.47,
+      "p95": 5384.5
+    },
+    "server_total_ms": {
+      "n": 98,
+      "p50": 3912.22,
+      "p95": 19253.83
+    },
+    "requests_with_retry": 6,
+    "tool_ms": {
+      "n": 66,
+      "p50": 21.3,
+      "p95": 36.48
+    },
+    "llm_ttft_ms": {
+      "n": 98,
+      "p50": 856.08,
+      "p95": 5365.87
+    },
+    "llm_calls": 98,
+    "retries": 6,
+    "input_tokens": 41678,
+    "output_tokens": 2820,
+    "tokens_per_success_including_failures": 794.61
+  },
+  "decision": {
+    "selected": "baseline",
+    "criteria": {
+      "functional_tests": true,
+      "baseline_invariants": true,
+      "candidate_invariants": true,
+      "quality_floor": true,
+      "quality_improvement": false,
+      "latency": true,
+      "token_budget": false
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "prompt_version": "ru-grounded-v2",
+  "tool_schema_version": "v2",
+  "index_version": "signed-hash-512-ru-v2",
+  "temperature": 0,
+  "seed": 42,
+  "context_chars": 5200,
+  "model_context_tokens": 4096,
+  "max_output_tokens": 144,
+  "max_llm_calls": 3,
+  "max_tool_calls": 5,
+  "max_repeat_tool": 1,
+  "parallel": 8,
+  "request_seconds": 100,
+  "tool_seconds": 3,
+  "model_seconds": 80,
+  "top_k": 4,
+  "baseline": {"source_guidance": false},
+  "candidate": {"source_guidance": true},
+  "db_seconds": 2.5,
+  "rerank": true
+}

@@ -1,0 +1,35 @@
+{
+  "improved": [
+    {
+      "case": "eval-07",
+      "repeat": 2
+    },
+    {
+      "case": "eval-23",
+      "repeat": 2
+    }
+  ],
+  "regressed": [
+    {
+      "case": "eval-02",
+      "repeat": 1
+    },
+    {
+      "case": "eval-10",
+      "repeat": 1
+    },
+    {
+      "case": "eval-02",
+      "repeat": 2
+    },
+    {
+      "case": "eval-10",
+      "repeat": 2
+    }
+  ],
+  "baseline_repeat_disagreements": [
+    "eval-07",
+    "eval-23"
+  ],
+  "candidate_repeat_disagreements": []
+}

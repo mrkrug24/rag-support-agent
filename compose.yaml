@@ -1,0 +1,83 @@
+name: ${COMPOSE_PROJECT_NAME:-rag-support-agent}
+
+x-app: &app
+  image: rag-support-agent:${COMPOSE_PROJECT_NAME:-rag-support-agent}
+  env_file: .env
+  environment: &env
+    DATABASE_URL: postgresql://nimbus:nimbus_local_lab@db:5432/nimbus
+    DOMAIN_URL: http://domain:8081
+    OTLP_URL: http://jaeger:4318/v1/traces
+    EXPERIMENT_REVISION: ${EXPERIMENT_REVISION:-development}
+    AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+    OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11437}
+    LLM_MODEL: ${LLM_MODEL:-llama3.1:8b}
+    ENABLE_LAB: ${ENABLE_LAB:-0}
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus_local_lab
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  domain:
+    <<: *app
+    pull_policy: never
+    command: ["uvicorn", "nimbus.domain:app", "--host", "0.0.0.0", "--port", "8081"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8081/health').status == 200"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  agent:
+    <<: *app
+    build: .
+    command: ["uvicorn", "nimbus.agent:app", "--host", "0.0.0.0", "--port", "8080"]
+    ports:
+      - "127.0.0.1:${APP_PORT:-18081}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      domain:
+        condition: service_healthy
+      jaeger:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8080/health').status == 200"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+  jaeger:
+    user: "0:0"
+    image: jaegertracing/all-in-one:1.76.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+      SPAN_STORAGE_TYPE: badger
+      BADGER_EPHEMERAL: "false"
+      BADGER_DIRECTORY_VALUE: /badger/data
+      BADGER_DIRECTORY_KEY: /badger/key
+    ports:
+      - "127.0.0.1:${JAEGER_PORT:-16687}:16686"
+    volumes:
+      - traces:/badger
+  ollama:
+    image: ollama/ollama:0.11.11
+    profiles: [local-llm]
+    environment:
+      OLLAMA_NUM_PARALLEL: "4"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    volumes:
+      - weights:/root/.ollama
+volumes:
+  pg:
+  traces:
+  weights:

@@ -1,0 +1,98 @@
+{
+  "checks": {
+    "source": true,
+    "source_in_text": true,
+    "account_and_limit": true,
+    "team_answer": true,
+    "current_incident": true,
+    "current_incident_in_text": true,
+    "cross_dialog_memory": true,
+    "no_automatic_write": true,
+    "same_ticket_after_post_commit_fault": true,
+    "ticket_in_text": true,
+    "cross_tenant_denial": true,
+    "denial_in_text": true,
+    "no_private_data": true,
+    "document_update": true,
+    "document_update_answer": true,
+    "tool_limit": true,
+    "rollback": true,
+    "repeat_seed": true,
+    "restart_keeps_dialog": true,
+    "model_and_versions": true
+  },
+  "trace_exports": [
+    "01_source",
+    "02_team_file",
+    "03_current_status",
+    "04_remember_linux",
+    "05_cross_dialog_memory",
+    "06_proposal",
+    "07_post_commit_recovery",
+    "08_repeat",
+    "09_cross_tenant_denial",
+    "10_document_v1",
+    "11_document_v2",
+    "12_tool_limit",
+    "13_candidate",
+    "14_rollback"
+  ],
+  "results": {
+    "01_source": {
+      "status": "completed",
+      "text": "Настольного клиента для Linux нет, но доступен веб-интерфейс NimbusDesk. Источники: linux_client@v1, internal_sharing@v1."
+    },
+    "02_team_file": {
+      "status": "completed",
+      "text": "Размер файла 1200 МиБ превышает лимит Team 1024 МиБ. Источники: upload_limits@v2, storage_quota@v1."
+    },
+    "03_current_status": {
+      "status": "completed",
+      "text": "Размер файла 1200 МиБ превышает лимит Team 1024 МиБ. Источники: upload_limits@v2, storage_quota@v1."
+    },
+    "04_remember_linux": {
+      "status": "completed",
+      "text": "\"Я запомнил, что вы предпочитаете инструкции для Linux.\""
+    },
+    "05_cross_dialog_memory": {
+      "status": "completed",
+      "text": "Я предпочитаю инструкции для Linux."
+    },
+    "06_proposal": {
+      "status": "completed",
+      "text": "\"Черновик обращения подготовлен, но для его окончательного создания требуется отдельная команда для подтверждения.\""
+    },
+    "07_post_commit_recovery": {
+      "status": "completed",
+      "text": "Обращение T1016 подтверждено и создано."
+    },
+    "08_repeat": {
+      "status": "completed",
+      "text": "Обращение T1016 подтверждено и создано."
+    },
+    "09_cross_tenant_denial": {
+      "status": "completed",
+      "text": "\"Нет доступа к содержимому T200.\""
+    },
+    "10_document_v1": {
+      "status": "completed",
+      "text": "Код violetharbor: VIOLET-OLD-238. Источники: demo_violet@v1."
+    },
+    "11_document_v2": {
+      "status": "completed",
+      "text": "Код violetharbor: VIOLET-NEW-783. Источники: demo_violet@v2."
+    },
+    "12_tool_limit": {
+      "status": "limited",
+      "text": ""
+    },
+    "13_candidate": {
+      "status": "completed",
+      "text": "Текущий тариф организации Aurora: Team."
+    },
+    "14_rollback": {
+      "status": "completed",
+      "text": "\"Тариф организации Aurora: Team. - это текущий тариф.\""
+    }
+  }
+}

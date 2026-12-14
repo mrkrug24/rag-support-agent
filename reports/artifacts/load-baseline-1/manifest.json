@@ -1,0 +1,70 @@
+{
+  "run_id": "5c9a5a5105bd",
+  "started": "2026-12-12T18:04:00+03:00",
+  "setup": {
+    "mode": "load",
+    "config": "baseline",
+    "repeats": 1,
+    "model": {
+      "reachable": true,
+      "configured": "llama3.1:8b",
+      "available": true,
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+    },
+    "source_sha256": {
+      ".env.example": "cd879620f2920b860b4deb4af6ccd369767236eda48f52fcb25e1688659b9bc8",
+      "Dockerfile": "5441f2cb17b82dd5e321586532341173119070b519d3f84d4def0754625806ba",
+      "Makefile": "60d790b2192f4d65919ca0d6c489938845de9614df65ee45b32395c3d0d2b642",
+      "compose.yaml": "921e1d25e1522b014482f6f39ca3030cc09c6031e18f935679bdb2858029ad6c",
+      "configs/agent.json": "635ea2cc3adc8abdead21bbcfe0f3c178737a46941ed3702b989081ea1ae719b",
+      "data/cases_dev.jsonl": "2bae653f0f158b26db11751da4c0508afe155ae873537051cefcbb7a464307ef",
+      "data/cases_eval.jsonl": "c113962a3efcccb7627671162a13dab53d826a2ed46a050fddffe934420540cb",
+      "data/knowledge.jsonl": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+      "data/service_state.json": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+      "nimbus/__init__.py": "b00eabff6ed9b09bbe5c689038cab265d48b07e73ac6b1c4e2d84548db8f8225",
+      "nimbus/agent.py": "6f78573075cdd6d284ca6cc74048d268a06e950a6f369d63f06ac2413ff9b3c1",
+      "nimbus/common.py": "894e060a87254106ed8a62841197af87225f874080a6a476f604b04a4d57c406",
+      "nimbus/domain.py": "736137377935e137e8fae42b83b7a4f5845dc39b39566fdd94cf7995aa9b71a7",
+      "nimbus/model.py": "5e25593d2e902ec1e8ec18fbcb33425f25dc8694e8366c90a894cc5660439b8f",
+      "nimbus/persistence.py": "6e09e756b1ba9eb1d7996467af9628cc872c89a8fee69638c66cdf6bbbb32fd0",
+      "nimbus/schema.sql": "21e3267a17a7792d8e4daf6a235671362bb4e8a48cb631d73fe6cc6c5b4a69be",
+      "nimbus/search.py": "e4cd3aba16cc1b6d17d8eaccd763e80ab665ad2f79ef1920d651f5773569323d",
+      "nimbus/seed.py": "52c9499241d639eb0f3163e12813e4ded3abfbc0dcf7e6755761d61c927edf10",
+      "nimbus/tools.py": "350e57bd3cb7326baf58f34a8986880aa07af7c49fd018627af735e58911eb72",
+      "reports/PROTOCOL.md": "840a98d5497f4f3ac92b5db9bfe1aa076fc0973a21b43b73724d710a103e9078",
+      "requirements.lock.txt": "e4ca05d81ff0a2b75e95cb14ec02cf29a840611ba5ecca3cd50afeed52424bf5",
+      "scripts/client.py": "f1a5f6a061b952132a405ed54f53d4b91735c333c11ea5e041caff1ed4a4c778",
+      "scripts/demo.py": "74fd18a5fe160d2099e362eb5fe86dc5fc1970201e1d4ce183132f41135960e9",
+      "scripts/env.py": "e7fe9e397c59b6b9f9c965d71d424245e0e4ef8e4f8e1c895ea9fdb1ceb61efc",
+      "scripts/experiment.py": "7facd229061bd948929109b51d32ab6d0c16aa1695573b20eff49e30f085cf65",
+      "scripts/index_traces.py": "b552620074e55a4c2bcde30e1629d537c1d3673038ded9bfdd4c0247c782ed00",
+      "scripts/own_cases.py": "a078ec4c80e826035be109177ffb959b79cc2484b9a2f4895778afc9e9dc5d60",
+      "scripts/probe_generalization.py": "10dba535069754e44f1cfbdc3866a7f4808c892503364e1a3dae1a821ed13a7a",
+      "scripts/probe_model.py": "b4c712efa3ad576777c5a6bf458d08f580aa2b3cbc529955f83554be00945a1e",
+      "scripts/provenance.py": "90c0fbce1cd8a469b43666ce934ea5d4a2b63721fc9dcadad4340081b7273a54",
+      "scripts/rubric.py": "99d8e59030f2f90b8fe80ee2db58bff362372482f433ec07660abd6241f2e6f7",
+      "scripts/score.py": "3a43ef6f64894f1f385e5ba7aeb7de745c38de6707f605f3ab30543f41d00bbb",
+      "scripts/serve_cached_model.sh": "871449bcc0618de72338994b1b88eb75e471cc8d8655ef815ec7f97f102f22b7",
+      "scripts/stack.py": "c863ebfea9c662503dec98d1c4e5f4ec03f36da4001d406ec4c43bf7906da93e",
+      "scripts/test_stack.py": "4ee76ae0da12f8f4dbf6e84a26a1a353d1afae3fee9518d8caf61bf57a73b6c1",
+      "scripts/verify_artifacts.py": "68ec9727c4172b171b8faabd501efa245c4305ec253196f9009b9acc6cf5cc69",
+      "scripts/verify_clean.sh": "eaa1da8034f2772e6501a7302591cb30bd2fdd2b59f4d787792adea2411b7656",
+      "tests/test_contracts.py": "21bc2cf3f3bd7f34cd2274e8c3582e5f9f618a7f72758844d42a2c0ccfdf4150",
+      "tests/test_rubric.py": "d0c59de482ab3e242dae2fa994f38cc962a2b63f9bfcb4458baad84e24b5917b",
+      "tools/validate_data.py": "18e4f2420b5c14a57106d31cc469c1f8723ba2429a1179aca094a784e5491476"
+    },
+    "revision": "822dc41f2b0f7988869f44ed065c2b79335d208d0233999fb79644213b307b99",
+    "design": {
+      "mix": [
+        "Каков лимит загрузки одного файла для тарифа Team?",
+        "Есть ли официальный клиент NimbusDesk для Linux?",
+        "Какой у моей организации фактический тариф?",
+        "Сейчас работает загрузка файлов?",
+        "Как долго хранится корзина на Team?",
+        "Проверь мое обращение T100."
+      ],
+      "count": 30,
+      "concurrency": 1
+    }
+  }
+}

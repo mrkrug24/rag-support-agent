@@ -1,0 +1,11 @@
+{
+  "rejected": true,
+  "exit_code": 1,
+  "verdict": {
+    "passed": false,
+    "failed": [
+      "current_incident_in_text"
+    ]
+  },
+  "source": "demo-negative-input.json"
+}

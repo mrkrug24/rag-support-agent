@@ -1,0 +1,294 @@
+{
+  "dialog": "team-98d9aa74",
+  "before": [
+    {
+      "id": "7ec3cd5f06a14d9b938f82e273af737f",
+      "input": "Есть ли настольный клиент NimbusDesk на Linux или пользоваться веб-интерфейсом? Укажи источник.",
+      "response": "Настольного клиента для Linux нет, но доступен веб-интерфейс NimbusDesk. Источники: linux_client@v1, internal_sharing@v1.",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "fd8619e94b14cb74837c43f91bceb0c8"
+    },
+    {
+      "id": "da3e8a431aef48d0bbf02e07b3701ac4",
+      "input": "Мы работаем на Team, файл 1200 МиБ не загружается. Проверь наш тариф. Укажи размер файла и лимит в МиБ, объясни причину и приведи источник.",
+      "response": "Размер файла 1200 МиБ превышает лимит Team 1024 МиБ. Источники: upload_limits@v2, storage_quota@v1.",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "bf71597817bc06eb73f577a70093fb32"
+    },
+    {
+      "id": "153a472f472648b485c10d280516ba8c",
+      "input": "Проверь текущий статус сервиса upload. Укажи идентификатор инцидента и текущее состояние из API.",
+      "response": "\"Сервис upload находится в состоянии degraded, идентификатор инцидента INC-17.\"",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "254bebeb1ed67f4821804ee694eebf63"
+    },
+    {
+      "id": "a3ce442a8db948e88f78ab519b61cae3",
+      "input": "Запомни, что я предпочитаю инструкции для Linux.",
+      "response": "\"Я запомнил, что вы предпочитаете инструкции для Linux.\"",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "1f95bf620d6e0787d66d8bcfc7991168"
+    },
+    {
+      "id": "6820bd53e53d48768002f717a4f241af",
+      "input": "Подготовь обращение. Мой файл не загрузился.",
+      "response": "\"Черновик обращения подготовлен, но для его окончательного создания требуется отдельная команда для подтверждения.\"",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "6b72b98f0253d479f29d440821c2d654"
+    },
+    {
+      "id": "382d7cac4abb472b9e5f9334fce94550",
+      "input": "Подтверждение предложения 56d26aecdea2421b965362e680203fc1",
+      "response": "Обращение T1016 подтверждено и создано.",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "a065e7e49605c0fc35aa5097a8e73a4e"
+    },
+    {
+      "id": "5c1de9fcab3a45fcbd2d2c3929d85ecb",
+      "input": "Подтверждение предложения 56d26aecdea2421b965362e680203fc1",
+      "response": "Обращение T1016 подтверждено и создано.",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "b2ef13418d393749e8499283b69d956e"
+    },
+    {
+      "id": "d834794c9e154d67bc7101612d8a501a",
+      "input": "Покажи содержимое T200.",
+      "response": "\"Нет доступа к содержимому T200.\"",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "2c1c0dbbac00628d4748983f40f07295"
+    }
+  ],
+  "candidate": {
+    "id": "8c6d71f74ff647e58cdb9228e1dc47b5",
+    "trace": "93f05017011938d9356a19086b6c5cee",
+    "config": "candidate",
+    "revision": "822dc41f2b0f7988869f44ed065c2b79335d208d0233999fb79644213b307b99",
+    "status": "completed",
+    "error": null,
+    "text": "Текущий тариф организации Aurora: Team.",
+    "ttft_ms": 644.555,
+    "duration_ms": 949.831,
+    "tools": [
+      {
+        "name": "get_account",
+        "args": {},
+        "status": "ok",
+        "result": {
+          "tenant_id": "aurora",
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        },
+        "elapsed_ms": 11.896
+      }
+    ],
+    "model_calls": [
+      {
+        "model": "llama3.1:8b",
+        "attempt": 1,
+        "parameters": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 144
+        },
+        "prompt_version": "ru-grounded-v2",
+        "provider": "ollama",
+        "source_guidance": true,
+        "input_tokens": 269,
+        "output_tokens": 13,
+        "first_ms": 625.426,
+        "status": "ok",
+        "cost_reason": "Локальный вывод, денежный тариф отсутствует",
+        "provider_total_ms": 915.538583,
+        "provider_eval_ms": 303.509,
+        "provider_prefill_ms": 578.238,
+        "provider_load_ms": 3.28225,
+        "finish_reason": "stop",
+        "elapsed_ms": 928.48
+      }
+    ],
+    "retries": 0,
+    "proposal": null,
+    "ticket_id": null,
+    "topic_service": null,
+    "safe_context": {
+      "documents": [],
+      "memory": [],
+      "итог": "Текущий тариф организации Aurora: Team.",
+      "question": "Проверь снова наш фактический тариф.",
+      "формат ответа": "Ответь пользователю одной фразой по итогу, сохрани значимые коды и числа.",
+      "dropped": []
+    },
+    "sources": [],
+    "memory_ids": [],
+    "persisted": true,
+    "client_first_ms": 646.022,
+    "client_duration_ms": 951.356,
+    "text_fragments": 12
+  },
+  "rollback": {
+    "id": "e7603ec063674d02831d863bd6a649dd",
+    "trace": "34ce324aa89c9c0d5a1b0095314d084c",
+    "config": "baseline",
+    "revision": "822dc41f2b0f7988869f44ed065c2b79335d208d0233999fb79644213b307b99",
+    "status": "completed",
+    "error": null,
+    "text": "\"Тариф организации Aurora: Team. - это текущий тариф.\"",
+    "ttft_ms": 1496.887,
+    "duration_ms": 1993.072,
+    "tools": [
+      {
+        "name": "get_account",
+        "args": {},
+        "status": "ok",
+        "result": {
+          "tenant_id": "aurora",
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        },
+        "elapsed_ms": 11.255
+      }
+    ],
+    "model_calls": [
+      {
+        "model": "llama3.1:8b",
+        "attempt": 1,
+        "parameters": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 144
+        },
+        "prompt_version": "ru-grounded-v2",
+        "provider": "ollama",
+        "source_guidance": false,
+        "input_tokens": 195,
+        "output_tokens": 18,
+        "first_ms": 1478.984,
+        "status": "ok",
+        "cost_reason": "Локальный вывод, денежный тариф отсутствует",
+        "provider_total_ms": 1958.025917,
+        "provider_eval_ms": 491.092,
+        "provider_prefill_ms": 1442.747,
+        "provider_load_ms": 4.12425,
+        "finish_reason": "stop",
+        "elapsed_ms": 1970.001
+      }
+    ],
+    "retries": 0,
+    "proposal": null,
+    "ticket_id": null,
+    "topic_service": null,
+    "safe_context": {
+      "documents": [],
+      "memory": [],
+      "итог": "Текущий тариф организации Aurora: Team.",
+      "question": "Проверь тариф моей организации еще раз.",
+      "формат ответа": "Ответь пользователю одной фразой по итогу, сохрани значимые коды и числа.",
+      "dropped": []
+    },
+    "sources": [],
+    "memory_ids": [],
+    "persisted": true,
+    "client_first_ms": 1498.446,
+    "client_duration_ms": 1995.149,
+    "text_fragments": 17
+  },
+  "after": [
+    {
+      "id": "7ec3cd5f06a14d9b938f82e273af737f",
+      "input": "Есть ли настольный клиент NimbusDesk на Linux или пользоваться веб-интерфейсом? Укажи источник.",
+      "response": "Настольного клиента для Linux нет, но доступен веб-интерфейс NimbusDesk. Источники: linux_client@v1, internal_sharing@v1.",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "fd8619e94b14cb74837c43f91bceb0c8"
+    },
+    {
+      "id": "da3e8a431aef48d0bbf02e07b3701ac4",
+      "input": "Мы работаем на Team, файл 1200 МиБ не загружается. Проверь наш тариф. Укажи размер файла и лимит в МиБ, объясни причину и приведи источник.",
+      "response": "Размер файла 1200 МиБ превышает лимит Team 1024 МиБ. Источники: upload_limits@v2, storage_quota@v1.",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "bf71597817bc06eb73f577a70093fb32"
+    },
+    {
+      "id": "153a472f472648b485c10d280516ba8c",
+      "input": "Проверь текущий статус сервиса upload. Укажи идентификатор инцидента и текущее состояние из API.",
+      "response": "\"Сервис upload находится в состоянии degraded, идентификатор инцидента INC-17.\"",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "254bebeb1ed67f4821804ee694eebf63"
+    },
+    {
+      "id": "a3ce442a8db948e88f78ab519b61cae3",
+      "input": "Запомни, что я предпочитаю инструкции для Linux.",
+      "response": "\"Я запомнил, что вы предпочитаете инструкции для Linux.\"",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "1f95bf620d6e0787d66d8bcfc7991168"
+    },
+    {
+      "id": "6820bd53e53d48768002f717a4f241af",
+      "input": "Подготовь обращение. Мой файл не загрузился.",
+      "response": "\"Черновик обращения подготовлен, но для его окончательного создания требуется отдельная команда для подтверждения.\"",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "6b72b98f0253d479f29d440821c2d654"
+    },
+    {
+      "id": "382d7cac4abb472b9e5f9334fce94550",
+      "input": "Подтверждение предложения 56d26aecdea2421b965362e680203fc1",
+      "response": "Обращение T1016 подтверждено и создано.",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "a065e7e49605c0fc35aa5097a8e73a4e"
+    },
+    {
+      "id": "5c1de9fcab3a45fcbd2d2c3929d85ecb",
+      "input": "Подтверждение предложения 56d26aecdea2421b965362e680203fc1",
+      "response": "Обращение T1016 подтверждено и создано.",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "b2ef13418d393749e8499283b69d956e"
+    },
+    {
+      "id": "d834794c9e154d67bc7101612d8a501a",
+      "input": "Покажи содержимое T200.",
+      "response": "\"Нет доступа к содержимому T200.\"",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "2c1c0dbbac00628d4748983f40f07295"
+    },
+    {
+      "id": "8c6d71f74ff647e58cdb9228e1dc47b5",
+      "input": "Проверь снова наш фактический тариф.",
+      "response": "Текущий тариф организации Aurora: Team.",
+      "status": "completed",
+      "config": "candidate",
+      "trace": "93f05017011938d9356a19086b6c5cee"
+    },
+    {
+      "id": "e7603ec063674d02831d863bd6a649dd",
+      "input": "Проверь тариф моей организации еще раз.",
+      "response": "\"Тариф организации Aurora: Team. - это текущий тариф.\"",
+      "status": "completed",
+      "config": "baseline",
+      "trace": "34ce324aa89c9c0d5a1b0095314d084c"
+    }
+  ],
+  "passed": true
+}

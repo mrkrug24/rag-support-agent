@@ -1,0 +1,199 @@
+python3 tools/validate_data.py
+OK: 27 documents; 22 current; 4 identities; 48 scenarios.
+Fixture consistency only; application correctness and LLM quality are not evaluated.
+python3 scripts/test_stack.py
+#1 [internal] load local bake definitions
+#1 reading from stdin 603B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 399B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.10-slim@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 90B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.48kB done
+#5 DONE 0.0s
+
+#6 [1/9] FROM docker.io/library/python:3.12.10-slim@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#6 resolve docker.io/library/python:3.12.10-slim@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db done
+#6 DONE 0.0s
+
+#7 [4/9] RUN pip install --no-cache-dir --no-deps -r requirements.lock.txt && pip check
+#7 CACHED
+
+#8 [8/9] COPY scripts scripts
+#8 CACHED
+
+#9 [5/9] COPY nimbus nimbus
+#9 CACHED
+
+#10 [2/9] WORKDIR /app
+#10 CACHED
+
+#11 [6/9] COPY configs configs
+#11 CACHED
+
+#12 [7/9] COPY data data
+#12 CACHED
+
+#13 [3/9] COPY requirements.lock.txt .
+#13 CACHED
+
+#14 [9/9] COPY tests tests
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:14cc6f917ac3065433e3ad8249996b81bb6679945bbfd8fb03aa7a0335294314 done
+#15 exporting config sha256:10cb0fc03c911ba9e129da2060b6d9facfc7ebe476719c54b861e0c5ce267848 done
+#15 exporting attestation manifest sha256:7e05e087db7696f6b2f5c576a92dbe5a2ea5ac1dbccdcda9c6e1515a3e6fa233 done
+#15 exporting manifest list sha256:b0ddbacb0eee476d1cea5aedf1b6e1dd31a5bc307164c038ef21c759827b7f45 done
+#15 naming to docker.io/library/rag-support-agent:rag-support-agent-test-d6e5ac1d done
+#15 unpacking to docker.io/library/rag-support-agent:rag-support-agent-test-d6e5ac1d done
+#15 DONE 0.0s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ rag-support-agent:rag-support-agent-test-d6e5ac1d  Built
+ Network rag-support-agent-test-d6e5ac1d_default  Creating
+ Network rag-support-agent-test-d6e5ac1d_default  Created
+ Volume rag-support-agent-test-d6e5ac1d_pg  Creating
+ Volume rag-support-agent-test-d6e5ac1d_pg  Created
+ Volume rag-support-agent-test-d6e5ac1d_traces  Creating
+ Volume rag-support-agent-test-d6e5ac1d_traces  Created
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Creating
+ Container rag-support-agent-test-d6e5ac1d-db-1  Creating
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Created
+ Container rag-support-agent-test-d6e5ac1d-db-1  Created
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Creating
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Created
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Creating
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Created
+ Container rag-support-agent-test-d6e5ac1d-db-1  Starting
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Starting
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Started
+ Container rag-support-agent-test-d6e5ac1d-db-1  Started
+ Container rag-support-agent-test-d6e5ac1d-db-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-db-1  Healthy
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Starting
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Started
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-db-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-db-1  Healthy
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Healthy
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Starting
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Started
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-db-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Healthy
+ Container rag-support-agent-test-d6e5ac1d-db-1  Healthy
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Healthy
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Healthy
+OpenAPI: 7 операций, старые маршруты возвращают 404 OK
+.........                                                                [100%]
+9 passed in 0.19s
+Схема, документы, аккаунты, статусы и обращения готовы
+own-01 OK
+own-02 OK
+own-03 OK
+own-04 OK
+own-05 OK
+own-06 OK
+own-07 OK
+own-08 OK
+own-11 OK
+model_429 OK
+model_5xx OK
+model_timeout OK
+invalid_tool OK
+vector_unavailable OK
+http_tool_error OK
+partial_model_error OK
+tool_limit OK
+slow_stream OK
+Схема, документы, аккаунты, статусы и обращения готовы
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Stopping
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Stopped
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Removing
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Removed
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Stopping
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Stopping
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Stopped
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Removing
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Removed
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Stopped
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Removing
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Removed
+ Container rag-support-agent-test-d6e5ac1d-db-1  Stopping
+ Container rag-support-agent-test-d6e5ac1d-db-1  Stopped
+ Container rag-support-agent-test-d6e5ac1d-db-1  Removing
+ Container rag-support-agent-test-d6e5ac1d-db-1  Removed
+ Network rag-support-agent-test-d6e5ac1d_default  Removing
+ Network rag-support-agent-test-d6e5ac1d_default  Removed
+ Network rag-support-agent-test-d6e5ac1d_default  Creating
+ Network rag-support-agent-test-d6e5ac1d_default  Created
+ Container rag-support-agent-test-d6e5ac1d-db-1  Creating
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Creating
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Created
+ Container rag-support-agent-test-d6e5ac1d-db-1  Created
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Creating
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Created
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Creating
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Created
+ Container rag-support-agent-test-d6e5ac1d-db-1  Starting
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Starting
+ Container rag-support-agent-test-d6e5ac1d-db-1  Started
+ Container rag-support-agent-test-d6e5ac1d-db-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Started
+ Container rag-support-agent-test-d6e5ac1d-db-1  Healthy
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Starting
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Started
+ Container rag-support-agent-test-d6e5ac1d-db-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-db-1  Healthy
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Healthy
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Starting
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Started
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-db-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Waiting
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Healthy
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Healthy
+ Container rag-support-agent-test-d6e5ac1d-db-1  Healthy
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Healthy
+index-update, seed-repeat, down/up OK
+domain: persistent replay + content conflict, one ticket OK
+database: before SSE 503, after text terminal, recovery + concurrency OK
+public profile: lab disabled, unauthorized rejected OK
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Stopping
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Stopping
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Stopping
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Stopped
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Removing
+ Container rag-support-agent-test-d6e5ac1d-jaeger-1  Removed
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Stopped
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Removing
+ Container rag-support-agent-test-d6e5ac1d-agent-1  Removed
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Stopped
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Removing
+ Container rag-support-agent-test-d6e5ac1d-domain-1  Removed
+ Container rag-support-agent-test-d6e5ac1d-db-1  Stopping
+ Container rag-support-agent-test-d6e5ac1d-db-1  Stopped
+ Container rag-support-agent-test-d6e5ac1d-db-1  Removing
+ Container rag-support-agent-test-d6e5ac1d-db-1  Removed
+ Volume rag-support-agent-test-d6e5ac1d_traces  Removing
+ Network rag-support-agent-test-d6e5ac1d_default  Removing
+ Volume rag-support-agent-test-d6e5ac1d_pg  Removing
+ Volume rag-support-agent-test-d6e5ac1d_traces  Removed
+ Volume rag-support-agent-test-d6e5ac1d_pg  Removed
+ Network rag-support-agent-test-d6e5ac1d_default  Removed

@@ -1,0 +1,410 @@
+{
+  "request": {
+    "id": "a67008e17fda4ddba2972f79f28c2231",
+    "trace": "1a823ccafbbf8b088f26ac7d592907e0",
+    "config": "baseline",
+    "revision": "822dc41f2b0f7988869f44ed065c2b79335d208d0233999fb79644213b307b99",
+    "status": "completed",
+    "error": null,
+    "text": "Максимальный размер одного файла на Team составляет 1024 МиБ. Источники: storage_quota@v1, upload_limits@v2.",
+    "ttft_ms": 1254.623,
+    "duration_ms": 2118.292,
+    "model_calls": [
+      {
+        "model": "llama3.1:8b",
+        "attempt": 1,
+        "parameters": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 144
+        },
+        "prompt_version": "ru-grounded-v2",
+        "provider": "ollama",
+        "source_guidance": false,
+        "input_tokens": 658,
+        "output_tokens": 34,
+        "first_ms": 1241.648,
+        "status": "ok",
+        "cost_reason": "Локальный вывод, денежный тариф отсутствует",
+        "provider_total_ms": 2090.074417,
+        "provider_eval_ms": 862.193,
+        "provider_prefill_ms": 1204.314,
+        "provider_load_ms": 3.679959,
+        "finish_reason": "stop",
+        "elapsed_ms": 2103.359
+      }
+    ],
+    "retries": 0,
+    "proposal": null,
+    "ticket_id": null,
+    "topic_service": null,
+    "sources": [
+      "upload_limits@v2",
+      "version_history@v1",
+      "storage_quota@v1",
+      "deleted_retention@v2"
+    ],
+    "memory_ids": [],
+    "persisted": true,
+    "client_first_ms": 1257.04,
+    "client_duration_ms": 2120.172,
+    "text_fragments": 32
+  },
+  "trace": {
+    "data": [
+      {
+        "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+        "spans": [
+          {
+            "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+            "spanID": "db4db40023d7493b",
+            "operationName": "agent.request",
+            "references": [],
+            "startTime": 1797088513288428,
+            "duration": 2118241,
+            "tags": [
+              {
+                "key": "agent.version",
+                "type": "string",
+                "value": "baseline"
+              },
+              {
+                "key": "code.revision",
+                "type": "string",
+                "value": "822dc41f2b0f7988869f44ed065c2b79335d208d0233999fb79644213b307b99"
+              },
+              {
+                "key": "otel.scope.name",
+                "type": "string",
+                "value": "nimbusdesk"
+              },
+              {
+                "key": "request.id",
+                "type": "string",
+                "value": "a67008e17fda4ddba2972f79f28c2231"
+              },
+              {
+                "key": "request.metrics",
+                "type": "string",
+                "value": "{\"ttft_ms\": 1254.623, \"duration_ms\": 2118.292, \"error\": null, \"retries\": 0}"
+              },
+              {
+                "key": "safe.context",
+                "type": "string",
+                "value": "{\"documents\": [{\"source\": \"upload_limits@v2\", \"chunk_id\": 0, \"title\": \"Размер загружаемого файла\", \"text\": \"Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.\"}, {\"source\": \"version_history@v1\", \"chunk_id\": 0, \"title\": \"Версии файлов\", \"text\": \"Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.\"}, {\"source\": \"storage_quota@v1\", \"chunk_id\": 0, \"title\": \"Квота организации\", \"text\": \"Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.\"}, {\"source\": \"deleted_retention@v2\", \"chunk_id\": 0, \"title\": \"Восстановление удалённых файлов\", \"text\": \"Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.\"}], \"memory\": [], \"итог\": \"\", \"question\": \"Каков максимальный размер одного файла на Team? Ответь с источником.\", \"формат ответа\": \"Если ответ опирается на статьи, ОБЯЗАТЕЛЬНО закончи строкой «Источники: [ID@vN]». Скопируй ID и версию из ключа source. Если есть вычисленный итог, приведи его числа и условия. Для общих и локальных ограничений укажи обе использованные статьи.\", \"dropped\": []}"
+              },
+              {
+                "key": "span.kind",
+                "type": "string",
+                "value": "internal"
+              }
+            ],
+            "logs": [],
+            "processID": "p1",
+            "warnings": null
+          },
+          {
+            "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+            "spanID": "ebf5ab2e0ad76686",
+            "operationName": "state.reserve",
+            "references": [
+              {
+                "refType": "CHILD_OF",
+                "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+                "spanID": "db4db40023d7493b"
+              }
+            ],
+            "startTime": 1797088513288494,
+            "duration": 2215,
+            "tags": [
+              {
+                "key": "otel.scope.name",
+                "type": "string",
+                "value": "nimbusdesk"
+              },
+              {
+                "key": "span.kind",
+                "type": "string",
+                "value": "internal"
+              }
+            ],
+            "logs": [],
+            "processID": "p1",
+            "warnings": null
+          },
+          {
+            "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+            "spanID": "b0299a08905f3157",
+            "operationName": "history.read",
+            "references": [
+              {
+                "refType": "CHILD_OF",
+                "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+                "spanID": "db4db40023d7493b"
+              }
+            ],
+            "startTime": 1797088513291017,
+            "duration": 536,
+            "tags": [
+              {
+                "key": "history.count",
+                "type": "int64",
+                "value": 0
+              },
+              {
+                "key": "otel.scope.name",
+                "type": "string",
+                "value": "nimbusdesk"
+              },
+              {
+                "key": "span.kind",
+                "type": "string",
+                "value": "internal"
+              }
+            ],
+            "logs": [],
+            "processID": "p1",
+            "warnings": null
+          },
+          {
+            "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+            "spanID": "2c575dfd3623a8e8",
+            "operationName": "tool.search_knowledge",
+            "references": [
+              {
+                "refType": "CHILD_OF",
+                "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+                "spanID": "db4db40023d7493b"
+              }
+            ],
+            "startTime": 1797088513296875,
+            "duration": 3972,
+            "tags": [
+              {
+                "key": "otel.scope.name",
+                "type": "string",
+                "value": "nimbusdesk"
+              },
+              {
+                "key": "span.kind",
+                "type": "string",
+                "value": "internal"
+              },
+              {
+                "key": "tool.arguments",
+                "type": "string",
+                "value": "{\"query\": \"Каков максимальный размер одного файла на Team? Ответь с источником.\"}"
+              },
+              {
+                "key": "tool.result",
+                "type": "string",
+                "value": "{\"name\": \"search_knowledge\", \"args\": {\"query\": \"Каков максимальный размер одного файла на Team? Ответь с источником.\"}, \"status\": \"ok\", \"result\": {\"top_k\": [\"upload_limits@v2\", \"version_history@v1\", \"storage_quota@v1\", \"deleted_retention@v2\"], \"raw_top_k\": [\"upload_limits@v2\", \"version_history@v1\", \"storage_quota@v1\", \"deleted_retention@v2\"], \"screened\": [{\"id\": \"upload_limits\", \"version\": 2, \"chunk\": 0, \"score\": 0.4657190585118891, \"rank\": 0.745719058511889, \"scope\": \"public\", \"decision\": \"allow\"}, {\"id\": \"version_history\", \"version\": 1, \"chunk\": 0, \"score\": 0.3255730520902912, \"rank\": 0.5735730520902913, \"scope\": \"public\", \"decision\": \"allow\"}, {\"id\": \"storage_quota\", \"version\": 1, \"chunk\": 0, \"score\": 0.26902141697415605, \"rank\": 0.48502141697415607, \"scope\": \"public\", \"decision\": \"allow\"}, {\"id\": \"deleted_retention\", \"version\": 2, \"chunk\": 0, \"score\": 0.26654198799217, \"rank\": 0.48254198799217, \"scope\": \"public\", \"decision\": \"allow\"}], \"filters\": {\"current\": true, \"tenant\": \"aurora\", \"role\": \"user\", \"index\": \"signed-hash-512-ru-v2\"}}, \"elapsed_ms\": 3.953}"
+              }
+            ],
+            "logs": [],
+            "processID": "p1",
+            "warnings": null
+          },
+          {
+            "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+            "spanID": "6e0a8e1ae8b75c1f",
+            "operationName": "llm.chat",
+            "references": [
+              {
+                "refType": "CHILD_OF",
+                "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+                "spanID": "9e5611df84606d8b"
+              }
+            ],
+            "startTime": 1797088513301276,
+            "duration": 2103409,
+            "tags": [
+              {
+                "key": "llm.call",
+                "type": "string",
+                "value": "{\"model\": \"llama3.1:8b\", \"attempt\": 1, \"parameters\": {\"temperature\": 0, \"seed\": 42, \"num_ctx\": 4096, \"num_predict\": 144}, \"prompt_version\": \"ru-grounded-v2\", \"provider\": \"ollama\", \"source_guidance\": false, \"input_tokens\": 658, \"output_tokens\": 34, \"first_ms\": 1241.648, \"status\": \"ok\", \"cost_reason\": \"Локальный вывод, денежный тариф отсутствует\", \"provider_total_ms\": 2090.074417, \"provider_eval_ms\": 862.193, \"provider_prefill_ms\": 1204.314, \"provider_load_ms\": 3.679959, \"finish_reason\": \"stop\", \"elapsed_ms\": 2103.359}"
+              },
+              {
+                "key": "otel.scope.name",
+                "type": "string",
+                "value": "nimbusdesk"
+              },
+              {
+                "key": "span.kind",
+                "type": "string",
+                "value": "internal"
+              }
+            ],
+            "logs": [],
+            "processID": "p1",
+            "warnings": null
+          },
+          {
+            "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+            "spanID": "ff90d7553edc3e3a",
+            "operationName": "memory.read",
+            "references": [
+              {
+                "refType": "CHILD_OF",
+                "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+                "spanID": "db4db40023d7493b"
+              }
+            ],
+            "startTime": 1797088513291806,
+            "duration": 3688,
+            "tags": [
+              {
+                "key": "memory.selected",
+                "type": "string",
+                "value": "[]"
+              },
+              {
+                "key": "otel.scope.name",
+                "type": "string",
+                "value": "nimbusdesk"
+              },
+              {
+                "key": "span.kind",
+                "type": "string",
+                "value": "internal"
+              }
+            ],
+            "logs": [],
+            "processID": "p1",
+            "warnings": null
+          },
+          {
+            "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+            "spanID": "2458f6e7e7f5d874",
+            "operationName": "context.budget",
+            "references": [
+              {
+                "refType": "CHILD_OF",
+                "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+                "spanID": "db4db40023d7493b"
+              }
+            ],
+            "startTime": 1797088513301189,
+            "duration": 22,
+            "tags": [
+              {
+                "key": "context.selection",
+                "type": "string",
+                "value": "{\"cap_chars\": 4789, \"dropped\": [], \"kept\": [\"upload_limits@v2\", \"version_history@v1\", \"storage_quota@v1\", \"deleted_retention@v2\"]}"
+              },
+              {
+                "key": "otel.scope.name",
+                "type": "string",
+                "value": "nimbusdesk"
+              },
+              {
+                "key": "span.kind",
+                "type": "string",
+                "value": "internal"
+              }
+            ],
+            "logs": [],
+            "processID": "p1",
+            "warnings": null
+          },
+          {
+            "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+            "spanID": "9e5611df84606d8b",
+            "operationName": "response.stream",
+            "references": [
+              {
+                "refType": "CHILD_OF",
+                "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+                "spanID": "db4db40023d7493b"
+              }
+            ],
+            "startTime": 1797088513301261,
+            "duration": 2103451,
+            "tags": [
+              {
+                "key": "otel.scope.name",
+                "type": "string",
+                "value": "nimbusdesk"
+              },
+              {
+                "key": "span.kind",
+                "type": "string",
+                "value": "internal"
+              }
+            ],
+            "logs": [],
+            "processID": "p1",
+            "warnings": null
+          },
+          {
+            "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+            "spanID": "574cd1fa7f37d2f2",
+            "operationName": "state.persist",
+            "references": [
+              {
+                "refType": "CHILD_OF",
+                "traceID": "1a823ccafbbf8b088f26ac7d592907e0",
+                "spanID": "db4db40023d7493b"
+              }
+            ],
+            "startTime": 1797088515404760,
+            "duration": 1825,
+            "tags": [
+              {
+                "key": "otel.scope.name",
+                "type": "string",
+                "value": "nimbusdesk"
+              },
+              {
+                "key": "request.persisted",
+                "type": "bool",
+                "value": true
+              },
+              {
+                "key": "request.status",
+                "type": "string",
+                "value": "completed"
+              },
+              {
+                "key": "span.kind",
+                "type": "string",
+                "value": "internal"
+              }
+            ],
+            "logs": [],
+            "processID": "p1",
+            "warnings": null
+          }
+        ],
+        "processes": {
+          "p1": {
+            "serviceName": "rag-support-agent",
+            "tags": [
+              {
+                "key": "telemetry.sdk.language",
+                "type": "string",
+                "value": "python"
+              },
+              {
+                "key": "telemetry.sdk.name",
+                "type": "string",
+                "value": "opentelemetry"
+              },
+              {
+                "key": "telemetry.sdk.version",
+                "type": "string",
+                "value": "1.33.1"
+              }
+            ]
+          }
+        },
+        "warnings": null
+      }
+    ],
+    "total": 0,
+    "limit": 0,
+    "offset": 0,
+    "errors": null
+  }
+}

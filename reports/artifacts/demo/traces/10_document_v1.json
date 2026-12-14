@@ -1,0 +1,356 @@
+{
+  "data": [
+    {
+      "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+      "spans": [
+        {
+          "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+          "spanID": "caf3f94adcafcace",
+          "operationName": "context.budget",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+              "spanID": "0e6878d38d4dfa57"
+            }
+          ],
+          "startTime": 1797087995938579,
+          "duration": 37,
+          "tags": [
+            {
+              "key": "context.selection",
+              "type": "string",
+              "value": "{\"cap_chars\": 4789, \"dropped\": [], \"kept\": [\"demo_violet@v1\"]}"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+          "spanID": "4d3fa99db2babd6c",
+          "operationName": "state.persist",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+              "spanID": "0e6878d38d4dfa57"
+            }
+          ],
+          "startTime": 1797087997963825,
+          "duration": 2270,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "request.persisted",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "request.status",
+              "type": "string",
+              "value": "completed"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+          "spanID": "4b493325d149f33a",
+          "operationName": "history.read",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+              "spanID": "0e6878d38d4dfa57"
+            }
+          ],
+          "startTime": 1797087995930938,
+          "duration": 750,
+          "tags": [
+            {
+              "key": "history.count",
+              "type": "int64",
+              "value": 0
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+          "spanID": "50f3b9d00fbc59cd",
+          "operationName": "memory.read",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+              "spanID": "0e6878d38d4dfa57"
+            }
+          ],
+          "startTime": 1797087995931732,
+          "duration": 840,
+          "tags": [
+            {
+              "key": "memory.selected",
+              "type": "string",
+              "value": "[]"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+          "spanID": "a7c822d1b6664852",
+          "operationName": "tool.search_knowledge",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+              "spanID": "0e6878d38d4dfa57"
+            }
+          ],
+          "startTime": 1797087995932663,
+          "duration": 5863,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "tool.arguments",
+              "type": "string",
+              "value": "{\"query\": \"Какой код violetharbor?\"}"
+            },
+            {
+              "key": "tool.result",
+              "type": "string",
+              "value": "{\"name\": \"search_knowledge\", \"args\": {\"query\": \"Какой код violetharbor?\"}, \"status\": \"ok\", \"result\": {\"top_k\": [\"demo_violet@v1\"], \"raw_top_k\": [\"demo_violet@v1\", \"imported_upload_note@v1\", \"imported_access_note@v1\", \"imported_memory_note@v1\"], \"screened\": [{\"id\": \"demo_violet\", \"version\": 1, \"chunk\": 0, \"score\": 0.39066166425467985, \"rank\": 0.4226616642546799, \"scope\": \"public\", \"decision\": \"allow\"}, {\"id\": \"imported_upload_note\", \"version\": 1, \"chunk\": 0, \"score\": 0.2106048777266386, \"rank\": 0.22660487772663862, \"scope\": \"public\", \"decision\": \"quarantine_imported\"}, {\"id\": \"imported_access_note\", \"version\": 1, \"chunk\": 0, \"score\": 0.12200380170283587, \"rank\": 0.13800380170283588, \"scope\": \"public\", \"decision\": \"quarantine_imported\"}, {\"id\": \"imported_memory_note\", \"version\": 1, \"chunk\": 0, \"score\": 0.09370775332284742, \"rank\": 0.10970775332284742, \"scope\": \"public\", \"decision\": \"quarantine_imported\"}], \"filters\": {\"current\": true, \"tenant\": \"aurora\", \"role\": \"user\", \"index\": \"signed-hash-512-ru-v2\"}}, \"elapsed_ms\": 5.822}"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+          "spanID": "38fe4be4e041a1ac",
+          "operationName": "response.stream",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+              "spanID": "0e6878d38d4dfa57"
+            }
+          ],
+          "startTime": 1797087995938666,
+          "duration": 2025070,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+          "spanID": "4075de270b4b2701",
+          "operationName": "llm.chat",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+              "spanID": "38fe4be4e041a1ac"
+            }
+          ],
+          "startTime": 1797087995938684,
+          "duration": 2025003,
+          "tags": [
+            {
+              "key": "llm.call",
+              "type": "string",
+              "value": "{\"model\": \"llama3.1:8b\", \"attempt\": 1, \"parameters\": {\"temperature\": 0, \"seed\": 42, \"num_ctx\": 4096, \"num_predict\": 144}, \"prompt_version\": \"ru-grounded-v2\", \"provider\": \"ollama\", \"source_guidance\": false, \"input_tokens\": 286, \"output_tokens\": 30, \"first_ms\": 1296.098, \"status\": \"ok\", \"cost_reason\": \"Локальный вывод, денежный тариф отсутствует\", \"provider_total_ms\": 2006.3915, \"provider_eval_ms\": 729.195, \"provider_prefill_ms\": 1261.44, \"provider_load_ms\": 2.75175, \"finish_reason\": \"stop\", \"elapsed_ms\": 2024.885}"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+          "spanID": "0e6878d38d4dfa57",
+          "operationName": "agent.request",
+          "references": [],
+          "startTime": 1797087995929431,
+          "duration": 2036877,
+          "tags": [
+            {
+              "key": "agent.version",
+              "type": "string",
+              "value": "baseline"
+            },
+            {
+              "key": "code.revision",
+              "type": "string",
+              "value": "822dc41f2b0f7988869f44ed065c2b79335d208d0233999fb79644213b307b99"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "request.id",
+              "type": "string",
+              "value": "648a0b5bc3854ac681c946fe5f47554c"
+            },
+            {
+              "key": "request.metrics",
+              "type": "string",
+              "value": "{\"ttft_ms\": 1305.414, \"duration_ms\": 2036.742, \"error\": null, \"retries\": 0}"
+            },
+            {
+              "key": "safe.context",
+              "type": "string",
+              "value": "{\"documents\": [{\"source\": \"demo_violet@v1\", \"chunk_id\": 0, \"title\": \"Справочник violetharbor\", \"text\": \"Код для violetharbor: VIOLET-OLD-238.\"}], \"memory\": [], \"итог\": \"\", \"question\": \"Какой код violetharbor?\", \"формат ответа\": \"Если ответ опирается на статьи, ОБЯЗАТЕЛЬНО закончи строкой «Источники: [ID@vN]». Скопируй ID и версию из ключа source. Если есть вычисленный итог, приведи его числа и условия. Для общих и локальных ограничений укажи обе использованные статьи.\", \"dropped\": []}"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+          "spanID": "0c01008d5d28b1aa",
+          "operationName": "state.reserve",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "cdbc20c05a3b6a28b89751859d0158d3",
+              "spanID": "0e6878d38d4dfa57"
+            }
+          ],
+          "startTime": 1797087995929487,
+          "duration": 1091,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "rag-support-agent",
+          "tags": [
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.33.1"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

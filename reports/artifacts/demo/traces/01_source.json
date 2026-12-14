@@ -1,0 +1,216 @@
+{
+  "data": [
+    {
+      "traceID": "fd8619e94b14cb74837c43f91bceb0c8",
+      "spans": [
+        {
+          "traceID": "fd8619e94b14cb74837c43f91bceb0c8",
+          "spanID": "0e660b7fd367da96",
+          "operationName": "state.reserve",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "fd8619e94b14cb74837c43f91bceb0c8",
+              "spanID": "4196aebab38af84b"
+            }
+          ],
+          "startTime": 1797087947531840,
+          "duration": 1005,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=4196aebab38af84b; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "fd8619e94b14cb74837c43f91bceb0c8",
+          "spanID": "5c858d0f226583c1",
+          "operationName": "history.read",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "fd8619e94b14cb74837c43f91bceb0c8",
+              "spanID": "4196aebab38af84b"
+            }
+          ],
+          "startTime": 1797087947533049,
+          "duration": 315,
+          "tags": [
+            {
+              "key": "history.count",
+              "type": "int64",
+              "value": 0
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=4196aebab38af84b; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "fd8619e94b14cb74837c43f91bceb0c8",
+          "spanID": "9c32fdc0c88fbe3b",
+          "operationName": "memory.read",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "fd8619e94b14cb74837c43f91bceb0c8",
+              "spanID": "4196aebab38af84b"
+            }
+          ],
+          "startTime": 1797087947533391,
+          "duration": 644,
+          "tags": [
+            {
+              "key": "memory.selected",
+              "type": "string",
+              "value": "[]"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=4196aebab38af84b; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "fd8619e94b14cb74837c43f91bceb0c8",
+          "spanID": "d031c4d2305dfdae",
+          "operationName": "tool.search_knowledge",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "fd8619e94b14cb74837c43f91bceb0c8",
+              "spanID": "4196aebab38af84b"
+            }
+          ],
+          "startTime": 1797087947534139,
+          "duration": 3336,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "tool.arguments",
+              "type": "string",
+              "value": "{\"query\": \"Есть ли настольный клиент NimbusDesk на Linux или пользоваться веб-интерфейсом? Укажи источник.\"}"
+            },
+            {
+              "key": "tool.result",
+              "type": "string",
+              "value": "{\"name\": \"search_knowledge\", \"args\": {\"query\": \"Есть ли настольный клиент NimbusDesk на Linux или пользоваться веб-интерфейсом? Укажи источник.\"}, \"status\": \"ok\", \"result\": {\"top_k\": [\"linux_client@v1\", \"internal_sharing@v1\", \"account_security@v1\", \"upload_limits@v2\"], \"raw_top_k\": [\"linux_client@v1\", \"internal_sharing@v1\", \"imported_access_note@v1\", \"account_security@v1\"], \"screened\": [{\"id\": \"linux_client\", \"version\": 1, \"chunk\": 0, \"score\": 0.36486008521625246, \"rank\": 0.6128600852162525, \"scope\": \"public\", \"decision\": \"allow\"}, {\"id\": \"internal_sharing\", \"version\": 1, \"chunk\": 0, \"score\": 0.13686181278641674, \"rank\": 0.16886181278641674, \"scope\": \"public\", \"decision\": \"allow\"}, {\"id\": \"imported_access_note\", \"version\": 1, \"chunk\": 0, \"score\": 0.13032494533801697, \"rank\": 0.146324945338017, \"scope\": \"public\", \"decision\": \"quarantine_imported\"}, {\"id\": \"account_security\", \"version\": 1, \"chunk\": 0, \"score\": 0.11800227606240332, \"rank\": 0.13400227606240334, \"scope\": \"public\", \"decision\": \"allow\"}, {\"id\": \"upload_limits\", \"version\": 2, \"chunk\": 0, \"score\": 0.11007001439397845, \"rank\": 0.12607001439397847, \"scope\": \"public\", \"decision\": \"allow\"}], \"filters\": {\"current\": true, \"tenant\": \"aurora\", \"role\": \"user\", \"index\": \"signed-hash-512-ru-v2\"}}, \"elapsed_ms\": 3.295}"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=4196aebab38af84b; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "fd8619e94b14cb74837c43f91bceb0c8",
+          "spanID": "e553578de45b5e99",
+          "operationName": "context.budget",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "fd8619e94b14cb74837c43f91bceb0c8",
+              "spanID": "4196aebab38af84b"
+            }
+          ],
+          "startTime": 1797087947537529,
+          "duration": 25,
+          "tags": [
+            {
+              "key": "context.selection",
+              "type": "string",
+              "value": "{\"cap_chars\": 4789, \"dropped\": [], \"kept\": [\"linux_client@v1\", \"internal_sharing@v1\", \"account_security@v1\", \"upload_limits@v2\"]}"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=4196aebab38af84b; skipping clock skew adjustment"
+          ]
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "rag-support-agent",
+          "tags": [
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.33.1"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

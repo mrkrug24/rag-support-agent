@@ -1,0 +1,197 @@
+{
+  "1": {
+    "requests": 30,
+    "statuses": {
+      "completed": 30
+    },
+    "ttft_ms": {
+      "n": 30,
+      "p50": 73.41,
+      "p95": 1412.28
+    },
+    "total_ms": {
+      "n": 30,
+      "p50": 843.65,
+      "p95": 2332.73
+    },
+    "server_ttft_ms": {
+      "n": 30,
+      "p50": 70.88,
+      "p95": 1409.4
+    },
+    "server_total_ms": {
+      "n": 30,
+      "p50": 840.74,
+      "p95": 2329.8
+    },
+    "requests_with_retry": 0,
+    "tool_ms": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "llm_ttft_ms": {
+      "n": 30,
+      "p50": 51.11,
+      "p95": 1394.64
+    },
+    "llm_calls": 30,
+    "retries": 0,
+    "input_tokens": 12340,
+    "output_tokens": 799,
+    "n": 30,
+    "warm": 1,
+    "seconds": 28.43526929197833,
+    "rps": 1.0550278139431262,
+    "rates": {
+      "completed": [
+        30,
+        30
+      ],
+      "error": [
+        0,
+        30
+      ],
+      "cancelled": [
+        0,
+        30
+      ],
+      "limited": [
+        0,
+        30
+      ]
+    },
+    "tokens_per_request": 437.97,
+    "calls_per_request": 1.0
+  },
+  "4": {
+    "requests": 30,
+    "statuses": {
+      "completed": 30
+    },
+    "ttft_ms": {
+      "n": 30,
+      "p50": 182.56,
+      "p95": 2244.13
+    },
+    "total_ms": {
+      "n": 30,
+      "p50": 2048.9,
+      "p95": 6262.49
+    },
+    "server_ttft_ms": {
+      "n": 30,
+      "p50": 180.42,
+      "p95": 2241.95
+    },
+    "server_total_ms": {
+      "n": 30,
+      "p50": 2046.61,
+      "p95": 6259.61
+    },
+    "requests_with_retry": 0,
+    "tool_ms": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "llm_ttft_ms": {
+      "n": 30,
+      "p50": 140.51,
+      "p95": 2230.21
+    },
+    "llm_calls": 30,
+    "retries": 0,
+    "input_tokens": 12340,
+    "output_tokens": 802,
+    "n": 30,
+    "warm": 4,
+    "seconds": 18.425534540903755,
+    "rps": 1.6281752875826487,
+    "rates": {
+      "completed": [
+        30,
+        30
+      ],
+      "error": [
+        0,
+        30
+      ],
+      "cancelled": [
+        0,
+        30
+      ],
+      "limited": [
+        0,
+        30
+      ]
+    },
+    "tokens_per_request": 438.07,
+    "calls_per_request": 1.0
+  },
+  "8": {
+    "requests": 30,
+    "statuses": {
+      "completed": 30
+    },
+    "ttft_ms": {
+      "n": 30,
+      "p50": 2313.97,
+      "p95": 8849.22
+    },
+    "total_ms": {
+      "n": 30,
+      "p50": 4515.06,
+      "p95": 10088.54
+    },
+    "server_ttft_ms": {
+      "n": 30,
+      "p50": 2311.62,
+      "p95": 8840.25
+    },
+    "server_total_ms": {
+      "n": 30,
+      "p50": 4509.77,
+      "p95": 10079.16
+    },
+    "requests_with_retry": 0,
+    "tool_ms": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "llm_ttft_ms": {
+      "n": 30,
+      "p50": 2258.39,
+      "p95": 8694.27
+    },
+    "llm_calls": 30,
+    "retries": 0,
+    "input_tokens": 12340,
+    "output_tokens": 801,
+    "n": 30,
+    "warm": 8,
+    "seconds": 22.135470832930878,
+    "rps": 1.3552908011953866,
+    "rates": {
+      "completed": [
+        30,
+        30
+      ],
+      "error": [
+        0,
+        30
+      ],
+      "cancelled": [
+        0,
+        30
+      ],
+      "limited": [
+        0,
+        30
+      ]
+    },
+    "tokens_per_request": 438.03,
+    "calls_per_request": 1.0
+  }
+}

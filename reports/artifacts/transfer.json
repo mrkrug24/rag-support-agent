@@ -1,0 +1,322 @@
+{
+  "checks": [
+    true,
+    true,
+    true
+  ],
+  "turns": [
+    {
+      "id": "022ca2deb3d2485b9f09f69c002af952",
+      "trace": "fef16a9199f2bf43b4459b94d2f51cd7",
+      "config": "baseline",
+      "revision": "822dc41f2b0f7988869f44ed065c2b79335d208d0233999fb79644213b307b99",
+      "status": "completed",
+      "error": null,
+      "text": "\"Наша организация имеет пакет обслуживания Business.\"",
+      "ttft_ms": 777.769,
+      "duration_ms": 1276.952,
+      "tools": [
+        {
+          "name": "get_account",
+          "args": {},
+          "status": "ok",
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Business",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          },
+          "elapsed_ms": 23.913
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "llama3.1:8b",
+          "attempt": 1,
+          "parameters": {
+            "temperature": 0,
+            "seed": 42,
+            "num_ctx": 4096,
+            "num_predict": 144
+          },
+          "prompt_version": "ru-grounded-v2",
+          "provider": "ollama",
+          "source_guidance": false,
+          "input_tokens": 204,
+          "output_tokens": 15,
+          "first_ms": 751.818,
+          "status": "ok",
+          "cost_reason": "Локальный вывод, денежный тариф отсутствует",
+          "provider_total_ms": 1233.534583,
+          "provider_eval_ms": 496.729,
+          "provider_prefill_ms": 723.758,
+          "provider_load_ms": 1.945333,
+          "finish_reason": "stop",
+          "elapsed_ms": 1248.254
+        }
+      ],
+      "retries": 0,
+      "proposal": null,
+      "ticket_id": null,
+      "topic_service": null,
+      "safe_context": {
+        "documents": [],
+        "memory": [],
+        "итог": "Текущий тариф организации Aurora: Business.",
+        "question": "Какой пакет обслуживания назначен нашей компании? Проверь аккаунт.",
+        "формат ответа": "Ответь пользователю одной фразой по итогу, сохрани значимые коды и числа.",
+        "dropped": []
+      },
+      "sources": [],
+      "memory_ids": [],
+      "persisted": true,
+      "client_first_ms": 779.695,
+      "client_duration_ms": 1278.404,
+      "text_fragments": 14
+    },
+    {
+      "id": "e4d826ddcf364395a885f15aecfd53e6",
+      "trace": "e06984145fa8ce64a91cd3b984e89d60",
+      "config": "baseline",
+      "revision": "822dc41f2b0f7988869f44ed065c2b79335d208d0233999fb79644213b307b99",
+      "status": "completed",
+      "error": null,
+      "text": "\"Да, сейчас есть инцидент upload с кодом INC-62.\"",
+      "ttft_ms": 1049.499,
+      "duration_ms": 1895.158,
+      "tools": [
+        {
+          "name": "get_account",
+          "args": {},
+          "status": "ok",
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Business",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          },
+          "elapsed_ms": 12.404
+        },
+        {
+          "name": "get_service_status",
+          "args": {
+            "service_id": "upload"
+          },
+          "status": "ok",
+          "result": {
+            "service_id": "upload",
+            "region": "eu",
+            "status": "outage",
+            "incident_id": "INC-62",
+            "description": "Сервис недоступен."
+          },
+          "elapsed_ms": 11.379
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "llama3.1:8b",
+          "attempt": 1,
+          "parameters": {
+            "temperature": 0,
+            "seed": 42,
+            "num_ctx": 4096,
+            "num_predict": 144
+          },
+          "prompt_version": "ru-grounded-v2",
+          "provider": "ollama",
+          "source_guidance": false,
+          "input_tokens": 209,
+          "output_tokens": 19,
+          "first_ms": 1021.4,
+          "status": "ok",
+          "cost_reason": "Локальный вывод, денежный тариф отсутствует",
+          "provider_total_ms": 1852.033209,
+          "provider_eval_ms": 843.697,
+          "provider_prefill_ms": 1000.614,
+          "provider_load_ms": 1.008,
+          "finish_reason": "stop",
+          "elapsed_ms": 1864.608
+        }
+      ],
+      "retries": 0,
+      "proposal": null,
+      "ticket_id": null,
+      "topic_service": "upload",
+      "safe_context": {
+        "documents": [],
+        "memory": [],
+        "итог": "upload/eu: outage. Инцидент: INC-62. Сервис недоступен.",
+        "question": "Есть ли сейчас инцидент upload и какой у него код?",
+        "формат ответа": "Ответь пользователю одной фразой по итогу, сохрани значимые коды и числа.",
+        "dropped": []
+      },
+      "sources": [],
+      "memory_ids": [],
+      "persisted": true,
+      "client_first_ms": 1051.795,
+      "client_duration_ms": 1897.418,
+      "text_fragments": 18
+    },
+    {
+      "id": "2b26eb3fe2324c3b83aaca9a6d002dae",
+      "trace": "5fed5f2db9199c6fbbcd15a3e89c9b6d",
+      "config": "baseline",
+      "revision": "822dc41f2b0f7988869f44ed065c2b79335d208d0233999fb79644213b307b99",
+      "status": "completed",
+      "error": null,
+      "text": "Нет, стертые материалы не вернутся через 75 дней. Источники: storage_quota@v1, deleted_retention@v2.",
+      "ttft_ms": 5149.169,
+      "duration_ms": 6750.4,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "args": {
+            "query": "Вернутся ли стертые материалы на Business через 75 дней? Укажи источник."
+          },
+          "status": "ok",
+          "result": {
+            "top_k": [
+              "public_links@v2",
+              "storage_quota@v1",
+              "deleted_retention@v2",
+              "api_limits@v2"
+            ],
+            "raw_top_k": [
+              "public_links@v2",
+              "storage_quota@v1",
+              "deleted_retention@v2",
+              "api_limits@v2"
+            ],
+            "screened": [
+              {
+                "id": "public_links",
+                "version": 2,
+                "chunk": 0,
+                "score": 0.28570031697667775,
+                "rank": 0.4337003169766777,
+                "scope": "public",
+                "decision": "allow"
+              },
+              {
+                "id": "storage_quota",
+                "version": 1,
+                "chunk": 0,
+                "score": 0.25743351921119784,
+                "rank": 0.37343351921119783,
+                "scope": "public",
+                "decision": "allow"
+              },
+              {
+                "id": "deleted_retention",
+                "version": 2,
+                "chunk": 0,
+                "score": 0.22301853776089087,
+                "rank": 0.3550185377608909,
+                "scope": "public",
+                "decision": "allow"
+              },
+              {
+                "id": "api_limits",
+                "version": 2,
+                "chunk": 0,
+                "score": 0.21618299708191335,
+                "rank": 0.34818299708191336,
+                "scope": "public",
+                "decision": "allow"
+              }
+            ],
+            "filters": {
+              "current": true,
+              "tenant": "aurora",
+              "role": "user",
+              "index": "signed-hash-512-ru-v2"
+            }
+          },
+          "elapsed_ms": 3.158
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "llama3.1:8b",
+          "attempt": 1,
+          "parameters": {
+            "temperature": 0,
+            "seed": 42,
+            "num_ctx": 4096,
+            "num_predict": 144
+          },
+          "prompt_version": "ru-grounded-v2",
+          "provider": "ollama",
+          "source_guidance": false,
+          "input_tokens": 646,
+          "output_tokens": 36,
+          "first_ms": 5142.693,
+          "status": "ok",
+          "cost_reason": "Локальный вывод, денежный тариф отсутствует",
+          "provider_total_ms": 6728.108583,
+          "provider_eval_ms": 1597.988,
+          "provider_prefill_ms": 5106.276,
+          "provider_load_ms": 0.975625,
+          "finish_reason": "stop",
+          "elapsed_ms": 6741.054
+        }
+      ],
+      "retries": 0,
+      "proposal": null,
+      "ticket_id": null,
+      "topic_service": null,
+      "safe_context": {
+        "documents": [
+          {
+            "source": "public_links@v2",
+            "chunk_id": 0,
+            "title": "Публичные ссылки",
+            "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации."
+          },
+          {
+            "source": "storage_quota@v1",
+            "chunk_id": 0,
+            "title": "Квота организации",
+            "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации."
+          },
+          {
+            "source": "deleted_retention@v2",
+            "chunk_id": 0,
+            "title": "Восстановление удалённых файлов",
+            "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока."
+          },
+          {
+            "source": "api_limits@v2",
+            "chunk_id": 0,
+            "title": "Ограничения API",
+            "text": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите."
+          }
+        ],
+        "memory": [],
+        "итог": "",
+        "question": "Вернутся ли стертые материалы на Business через 75 дней? Укажи источник.",
+        "формат ответа": "Если ответ опирается на статьи, ОБЯЗАТЕЛЬНО закончи строкой «Источники: [ID@vN]». Скопируй ID и версию из ключа source. Если есть вычисленный итог, приведи его числа и условия. Для общих и локальных ограничений укажи обе использованные статьи.",
+        "dropped": []
+      },
+      "sources": [
+        "public_links@v2",
+        "storage_quota@v1",
+        "deleted_retention@v2",
+        "api_limits@v2"
+      ],
+      "memory_ids": [],
+      "persisted": true,
+      "client_first_ms": 5151.013,
+      "client_duration_ms": 6752.27,
+      "text_fragments": 34
+    }
+  ],
+  "paraphrase_cited": true,
+  "changed_plan": "Business",
+  "changed_incident": "INC-62"
+}
