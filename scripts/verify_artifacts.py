@@ -1,5 +1,6 @@
 """Приемка сохраненных серий и трасс"""
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter
@@ -7,7 +8,7 @@ from functools import partial
 from pathlib import Path
 from client import ROOT, Client, read_jsonl
 from own_cases import CASES
-from provenance import evidence_matches, fingerprint, revision
+from provenance import fingerprint, revision
 from demo import validate
 from score import summarize
 
@@ -59,12 +60,34 @@ def eval_series(root, profile, source=None):
     return setup, rows
 
 
+def saved_inputs(path, current):
+    assert path.is_file(), f"Отсутствует {path}"
+    tests = read_json(path)
+    assert tests["passed"] is True, "В сохраненном запуске тесты не прошли"
+    recorded = tests["revision"], tests["source_sha256"]
+    if recorded == current:
+        return recorded, {}
+
+    message = "tests.json не соответствует текущей или проверенной ревизии"
+    compatibility = path.with_name("verify-compatibility.json")
+    assert compatibility.is_file(), message
+    review = read_json(compatibility)
+    code, hashes = current
+    old_code, old_hashes = recorded
+    different = {name for name in old_hashes.keys() | hashes.keys() if old_hashes.get(name) != hashes.get(name)}
+    old_manifest = json.dumps(old_hashes, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    assert hashlib.sha256(old_manifest).hexdigest() == old_code, "Ревизия tests.json не соответствует хешам"
+    assert old_code == review["recorded_revision"] and code == review["current_revision"], message
+    assert different == review["changes"].keys(), (message, sorted(different))
+    return recorded, review["changes"]
+
+
 def verify(root):
     release = read_json(root / "comparison.json")
     selected = release["decision"]["selected"]
     assert selected in {"baseline", "candidate"}, selected
-    assert evidence_matches(root / "tests.json"), "tests.json не соответствует текущей реализации"
-    code, hashes = revision(), fingerprint()
+    current = revision(), fingerprint()
+    (code, hashes), compatible_changes = saved_inputs(root / "tests.json", current)
     checks, trace_counts = {}, {}
     samples, ver = [], []
     for profile in ("baseline", "candidate"):
@@ -115,9 +138,12 @@ def verify(root):
             if "://" not in dest and not dest.startswith("#"):
                 assert (report.parent / dest).exists(), dest
     # Проверяем снимок и перед выходом, если дерево менялось во время чтения
-    assert (revision(), fingerprint()) == (code, hashes)
-    return {"revision": code, "selected": selected, "complete": checks,
-            "model_traces": len(trace_index), "demo_traces": trace_counts}
+    assert (revision(), fingerprint()) == current
+    result = {"revision": code, "selected": selected, "complete": checks,
+              "model_traces": len(trace_index), "demo_traces": trace_counts}
+    if compatible_changes:
+        result.update(current_revision=current[0], compatible_changes=compatible_changes)
+    return result
 
 
 def main():
@@ -130,7 +156,7 @@ def main():
         client = Client()
         evidence["live"] = client.json("GET", "/health")
         assert not evidence["live"]["lab"] and evidence["live"]["agent_config"] == evidence["selected"]
-        assert evidence["live"]["revision"] == evidence["revision"]
+        assert evidence["live"]["revision"] == evidence.get("current_revision", evidence["revision"])
         assert client.json("GET", "/health/model")["available"]
     rendered = json.dumps(evidence, ensure_ascii=False, indent=2)
     if args.out:

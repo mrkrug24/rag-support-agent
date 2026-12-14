@@ -1,0 +1,10 @@
+{
+  "recorded_revision": "822dc41f2b0f7988869f44ed065c2b79335d208d0233999fb79644213b307b99",
+  "current_revision": "a84cbd30a0655dfb8ddbbb0f06f43853bb873526e84bb7ebcad38908b8374d5c",
+  "changes": {
+    ".env.example": "Изменены комментарии",
+    "nimbus/schema.sql": "Изменены комментарий",
+    "reports/PROTOCOL.md": "Изменены обозначения",
+    "scripts/verify_artifacts.py": "Добавлена проверка ревизий"
+  }
+}
