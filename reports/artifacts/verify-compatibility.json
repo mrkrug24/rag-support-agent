@@ -1,6 +1,6 @@
 {
   "recorded_revision": "822dc41f2b0f7988869f44ed065c2b79335d208d0233999fb79644213b307b99",
-  "current_revision": "a84cbd30a0655dfb8ddbbb0f06f43853bb873526e84bb7ebcad38908b8374d5c",
+  "current_revision": "2108dbfc1f64c085a9051552e26da8bfeba91f1bfc10ec4ae57f60a96e6b5541",
   "changes": {
     ".env.example": "Изменены комментарии",
     "nimbus/schema.sql": "Изменены комментарий",
